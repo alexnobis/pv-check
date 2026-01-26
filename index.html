@@ -1,15 +1,332 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pv-Check</title>
-    <link rel="stylesheet" href="style.css" />
+    <title>PV-Inspektion Allgäu | Präzise Thermografie</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* --- MINIMALIST CLEAN STYLE --- */
+      :root {
+        --bg-color: #ffffff;
+        --text-main: #1a1a1b;
+        --text-muted: #636366;
+        --accent: #2c5282; /* Gediegenes Blau */
+        --border-color: #e5e5e7;
+        --light-grey: #f5f5f7;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-main);
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* Layout */
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 0 40px;
+      }
+      section {
+        padding: 100px 0;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      /* Navigation */
+      nav {
+        padding: 30px 0;
+        border-bottom: 1px solid var(--border-color);
+        position: sticky;
+        top: 0;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(10px);
+        z-index: 100;
+      }
+      .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .logo {
+        font-weight: 700;
+        letter-spacing: -1px;
+        font-size: 1.2rem;
+      }
+
+      /* Hero */
+      .hero {
+        padding: 140px 0 100px;
+      }
+      .hero h1 {
+        font-size: 3.5rem;
+        line-height: 1.1;
+        font-weight: 700;
+        margin-bottom: 25px;
+        letter-spacing: -2px;
+      }
+      .hero p {
+        font-size: 1.4rem;
+        color: var(--text-muted);
+        max-width: 600px;
+      }
+
+      /* Process Descriptions */
+      .process-intro {
+        margin-bottom: 60px;
+      }
+      .process-step {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        margin-bottom: 120px;
+        align-items: center;
+      }
+      .process-step:nth-child(even) {
+        direction: rtl;
+      }
+      .process-step:nth-child(even) .step-text {
+        direction: ltr;
+      }
+
+      .step-number {
+        font-weight: 700;
+        color: var(--accent);
+        margin-bottom: 10px;
+        display: block;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+      }
+      .step-text h2 {
+        font-size: 2rem;
+        margin-bottom: 20px;
+        letter-spacing: -1px;
+      }
+      .step-text p {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+      }
+
+      .image-placeholder {
+        background: var(--light-grey);
+        border-radius: 12px;
+        aspect-ratio: 4/3;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .image-placeholder img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+      .image-placeholder:hover img {
+        transform: scale(1.03);
+      }
+
+      /* Icon Info Section */
+      .results-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 40px;
+        margin-top: 50px;
+      }
+      .result-item h3 {
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+      }
+      .result-item p {
+        font-size: 0.95rem;
+        color: var(--text-muted);
+      }
+
+      /* Footer */
+      footer {
+        padding: 80px 0;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+      }
+      .contact-btn {
+        display: inline-block;
+        padding: 12px 24px;
+        border: 1px solid var(--text-main);
+        text-decoration: none;
+        color: var(--text-main);
+        border-radius: 6px;
+        font-weight: 600;
+        transition: 0.2s;
+      }
+      .contact-btn:hover {
+        background: var(--text-main);
+        color: #fff;
+      }
+
+      /* Mobile */
+      @media (max-width: 768px) {
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+        .process-step {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+        .results-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
   </head>
   <body>
-    <h1>Hello, World!</h1>
-    <p>Project setup is complete.</p>
-    <script src="script.js"></script>
+    <nav>
+      <div class="container nav-content">
+        <div class="logo">PV-CHECK ALLGÄU</div>
+        <a href="#kontakt" class="contact-btn">Termin vereinbaren</a>
+      </div>
+    </nav>
+
+    <header class="container hero">
+      <h1>Wenn die Sonne scheint, aber der Ertrag ausbleibt.</h1>
+      <p>
+        Häufig bemerken Besitzer im Allgäu erst spät, dass ihre Anlage
+        schwächelt. Wir finden die Ursache modulscharf – ohne Ihr Dach zu
+        betreten.
+      </p>
+    </header>
+
+    <section id="story">
+      <div class="container">
+        <div class="process-step">
+          <div class="step-text">
+            <span class="step-number">Phase 01 — Die Entdeckung</span>
+            <h2>Ein schleichender Verlust.</h2>
+            <p>
+              Ob durch einen Blick in die Monitoring-App oder die
+              Jahresabrechnung: Sie merken, dass die Produktion sinkt. Oft sind
+              kleinste Schäden wie Hotspots oder defekte Bypass-Dioden
+              verantwortlich, die für das menschliche Auge unsichtbar sind.
+            </p>
+          </div>
+          <div class="image-placeholder">
+            <img src="./imgs/Pv-graph.png" alt="Solarpanels auf einem Haus" />
+          </div>
+        </div>
+
+        <div class="process-step">
+          <div class="step-text">
+            <span class="step-number">Phase 02 — Der Checkup</span>
+            <h2>Jedes Modul im Fokus.</h2>
+            <p>
+              Wir kommen zu Ihnen ins Allgäu und lassen unsere Drohne steigen.
+              Ausgestattet mit einer hochauflösenden Radiometrie-Infrarotkamera
+              scannen wir jedes einzelne Modul. Wir sehen Wärmesignaturen, die
+              auf Zellbrüche, Feuchtigkeit oder Verkabelungsfehler hindeuten –
+              während die Anlage im Vollbetrieb bleibt.
+            </p>
+          </div>
+          <div class="image-placeholder">
+            <img src="./imgs/Pv-Check-allgau.png" alt="Drohne im Einsatz" />
+          </div>
+        </div>
+
+        <div class="process-step">
+          <div class="step-text">
+            <span class="step-number">Phase 03 — Die Diagnose</span>
+            <h2>Fakten statt Vermutungen.</h2>
+            <p>
+              Nach dem Flug werten wir die Daten aus. Sie erhalten einen
+              digitalen Bericht, der jeden Fehler exakt lokalisiert. Damit
+              können Sie gezielt Ihren Installateur beauftragen oder
+              Garantieansprüche gegenüber dem Hersteller geltend machen.
+            </p>
+          </div>
+          <div class="image-placeholder">
+            <img
+              src="./imgs/solarboyz-bericht.png"
+              alt="Analyse am Bildschirm"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      id="vorteile"
+      style="background: var(--light-grey); border-bottom: none"
+    >
+      <div class="container">
+        <div class="process-intro">
+          <h2>Ihre Vorteile auf einen Blick</h2>
+        </div>
+        <div class="results-grid">
+          <div class="result-item">
+            <h3>Sicherheit</h3>
+            <p>
+              Keine Leiter, kein Gerüst. Wir prüfen Ihre Anlage kontaktlos aus
+              der Luft.
+            </p>
+          </div>
+          <div class="result-item">
+            <h3>Rechtssicherheit</h3>
+            <p>
+              Unsere Infrarot-Protokolle dienen als technischer Nachweis für
+              Versicherungen.
+            </p>
+          </div>
+          <div class="result-item">
+            <h3>ROI-Optimierung</h3>
+            <p>
+              Schon ein defektes Modul kann den gesamten String bremsen. Wir
+              beheben die Bremse.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="container">
+      <div style="margin-bottom: 40px">
+        <p>
+          Solarboyz PV-CHECK ALLGÄU — Zertifizierter Drohnenservice für
+          Photovoltaik-Thermografie.
+        </p>
+      </div>
+      <div>
+        <a href="mailto:info@solarboyz.de">info@solarboyz.de</a>
+      </div>
+    </footer>
+
+    <script>
+      // Sanftes Erscheinen beim Scrollen
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.style.opacity = "1";
+              entry.target.style.transform = "translateY(0)";
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+
+      document.querySelectorAll(".process-step").forEach((step) => {
+        step.style.opacity = "0";
+        step.style.transform = "translateY(40px)";
+        step.style.transition = "all 0.8s ease-out";
+        observer.observe(step);
+      });
+    </script>
   </body>
 </html>
